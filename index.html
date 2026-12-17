@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>رفيق AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(145deg,#080d19,#172c43);color:white;min-height:100vh}
+header{padding:25px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#65d9ff}
+main{padding:15px}
+h2{font-size:25px}
+.welcome{padding:25px;border:1px solid #31516b;border-radius:22px;background:#14263c}
+.welcome p{color:#b7d5e7;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:22px}
+.card{background:#172b42;border:1px solid #35516b;border-radius:18px;padding:20px 12px;text-align:center;color:white}
+.card span{font-size:30px}
+.card p{margin-bottom:0}
+button{background:#168bb9;border:0;color:white;padding:13px;border-radius:12px;font-size:16px}
+.tools{margin-top:28px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #45617a;background:#0d1929;color:white;font-size:16px}
+#answer{padding:15px;line-height:1.8;color:#aeeaff}
+footer{text-align:center;color:#8ba8bd;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ رفيق AI</div>
+<div>⚙️ الإعدادات</div>
+</header>
+<main>
+<section class="welcome">
+<h2>مرحباً بك في المستقبل 🚀</h2>
+<p>مساعدك الذكي وواجهتك الجديدة للهاتف. عالم من الأدوات والذكاء الاصطناعي في مكان واحد.</p>
+<button onclick="document.getElementById('chat').scrollIntoView()">ابدأ المحادثة</button>
+</section>
+<h2>أدواتك الذكية</h2>
+<div class="grid">
+<div class="card"><span>🤖</span><p>المساعد الذكي</p></div>
+<div class="card"><span>🌌</span><p>الخلفيات المتحركة</p></div>
+<div class="card"><span>🎨</span><p>تخصيص الشاشة</p></div>
+<div class="card"><span>🌤️</span><p>الطقس</p></div>
+<div class="card"><span>📝</span><p>الملاحظات</p></div>
+<div class="card"><span>🔊</span><p>الأوامر الصوتية</p></div>
+</div>
+<section class="tools" id="chat">
+<h2>💬 تحدث مع رفيق AI</h2>
+<input id="question" placeholder="اكتب رسالتك هنا...">
+<br><br>
+<button onclick="reply()">إرسال</button>
+<div id="answer">أنا واجهة مساعدك الذكي. سيتم ربط محرك الذكاء الاصطناعي في المرحلة القادمة.</div>
+</section>
+</main>
+<footer>رفيق AI © 2026</footer>
+<script>
+function reply(){
+let q=document.getElementById('question').value;
+if(!q.trim())return;
+document.getElementById('answer').textContent=
+"وصلت رسالتك: "+q+" | سيتم تفعيل الاتصال بالذكاء الاصطناعي لاحقاً.";
+}
+</script>
+</body>
+</html>
