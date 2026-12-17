@@ -2,66 +2,303 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d19">
-<title>رفيق AI</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(145deg,#080d19,#172c43);color:white;min-height:100vh}
-header{padding:25px 18px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#65d9ff}
-main{padding:15px}
-h2{font-size:25px}
-.welcome{padding:25px;border:1px solid #31516b;border-radius:22px;background:#14263c}
-.welcome p{color:#b7d5e7;line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:22px}
-.card{background:#172b42;border:1px solid #35516b;border-radius:18px;padding:20px 12px;text-align:center;color:white}
-.card span{font-size:30px}
-.card p{margin-bottom:0}
-button{background:#168bb9;border:0;color:white;padding:13px;border-radius:12px;font-size:16px}
-.tools{margin-top:28px}
-input{width:100%;padding:15px;border-radius:12px;border:1px solid #45617a;background:#0d1929;color:white;font-size:16px}
-#answer{padding:15px;line-height:1.8;color:#aeeaff}
-footer{text-align:center;color:#8ba8bd;padding:30px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2309090c%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22%23e8c66d%22>✦</text></svg>">
+  <title>رفيق AI — GPT 6 Gold</title>
+  <style>
+    :root {
+      --gold: #e8c66d;
+      --gold-bright: #fff0b2;
+      --ink: #090a0c;
+      --panel: rgba(20, 21, 24, .82);
+      --line: rgba(232, 198, 109, .16);
+      --muted: #a6a39b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #f8f6ef;
+      background: #08090b;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 78% 12%, rgba(232,198,109,.16), transparent 24rem),
+        radial-gradient(circle at 12% 76%, rgba(87,107,123,.22), transparent 28rem),
+        linear-gradient(145deg, #050607, #111316 60%, #08090b);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: .38;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .shell { width: min(1120px, calc(100% - 28px)); margin: 0 auto; padding: 18px 0 50px; }
+    header { display: flex; align-items: center; justify-content: space-between; height: 54px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 20px; font-weight: 800; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 12px;
+      color: var(--gold-bright); background: rgba(232,198,109,.08);
+      box-shadow: 0 0 30px rgba(232,198,109,.12);
+    }
+    .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: 1.8px; }
+    .status { display: flex; align-items: center; gap: 8px; color: #b8b5ad; font-size: 13px; }
+    .status i { width: 8px; height: 8px; border-radius: 50%; background: #77d69a; box-shadow: 0 0 12px #77d69a; }
+
+    .hero {
+      position: relative; min-height: 330px; margin-top: 18px; overflow: hidden;
+      display: grid; align-content: center; padding: 40px;
+      border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(120deg, rgba(23,24,27,.92), rgba(10,11,13,.72));
+      box-shadow: 0 24px 70px rgba(0,0,0,.32);
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 340px; height: 340px; left: -95px; bottom: -210px;
+      border: 1px solid rgba(232,198,109,.28); border-radius: 50%;
+      box-shadow: 0 0 80px rgba(232,198,109,.09), inset 0 0 45px rgba(232,198,109,.04);
+      animation: orbit 14s linear infinite;
+    }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 2.5px; font-weight: 800; }
+    .hero h1 { max-width: 670px; margin: 12px 0 10px; font-size: clamp(38px, 7vw, 74px); line-height: 1.02; }
+    .hero h1 span { color: var(--gold-bright); }
+    .hero p { max-width: 540px; margin: 0 0 24px; color: #bcbab4; line-height: 1.8; }
+    .primary {
+      width: fit-content; border: 0; border-radius: 13px; padding: 14px 20px;
+      color: #18140a; background: linear-gradient(135deg, #fff1b5, #d9b756);
+      font: 800 15px inherit; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(232,198,109,.16);
+    }
+
+    .section-title { display: flex; align-items: end; justify-content: space-between; margin: 34px 3px 14px; }
+    .section-title h2 { margin: 0; font-size: 20px; }
+    .section-title span { color: var(--muted); font-size: 12px; }
+    .tools-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .tool {
+      min-height: 118px; border: 1px solid rgba(255,255,255,.06); border-radius: 18px;
+      background: var(--panel); color: white; cursor: pointer; transition: .25s ease;
+    }
+    .tool:hover { transform: translateY(-5px); border-color: var(--line); background: rgba(29,29,31,.94); }
+    .tool b { display: block; margin-bottom: 14px; color: var(--gold); font-size: 25px; }
+    .tool span { display: block; font-size: 13px; }
+
+    .chat {
+      display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 12px;
+      margin-top: 34px; padding: 18px; border: 1px solid var(--line);
+      border-radius: 24px; background: rgba(13,14,16,.9);
+    }
+    .chat-main { min-width: 0; }
+    .chat-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .chat-head h2 { margin: 0; font-size: 18px; }
+    .gold-pill { border: 1px solid var(--line); border-radius: 100px; padding: 7px 10px; color: var(--gold); font-size: 11px; }
+    .messages { height: 280px; overflow-y: auto; padding: 4px 4px 12px; }
+    .message { max-width: 82%; margin: 10px 0; padding: 12px 14px; border-radius: 15px; line-height: 1.7; font-size: 14px; }
+    .message.user { margin-right: auto; background: #dcbf70; color: #17140b; border-bottom-right-radius: 4px; }
+    .message.ai { margin-left: auto; background: #1b1d21; color: #eeeae0; border-bottom-left-radius: 4px; }
+    .composer { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 8px; }
+    .icon-btn, .send-btn {
+      height: 44px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px;
+      color: white; background: #17191d; cursor: pointer;
+    }
+    .send-btn { background: var(--gold); color: #17140b; border: 0; }
+    #question { width: 100%; height: 44px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; outline: none; padding: 0 14px; background: #17191d; color: white; }
+    #question:focus { border-color: rgba(232,198,109,.5); }
+    .chat-info { border-right: 1px solid rgba(255,255,255,.06); padding: 12px 14px; }
+    .chat-info h3 { margin: 4px 0 14px; color: var(--gold); font-size: 13px; }
+    .chat-info p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+    footer { text-align: center; color: #77776f; padding-top: 28px; font-size: 12px; }
+
+    @media (max-width: 800px) {
+      .tools-grid { grid-template-columns: repeat(3, 1fr); }
+      .chat { grid-template-columns: 1fr; }
+      .chat-info { display: none; }
+    }
+    @media (max-width: 480px) {
+      .shell { width: min(100% - 20px, 1120px); }
+      .hero { min-height: 300px; padding: 26px 22px; }
+      .status { display: none; }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
 </head>
 <body>
-<header>
-<div class="logo">✦ رفيق AI</div>
-<div>⚙️ الإعدادات</div>
-</header>
-<main>
-<section class="welcome">
-<h2>مرحباً بك في المستقبل 🚀</h2>
-<p>مساعدك الذكي وواجهتك الجديدة للهاتف. عالم من الأدوات والذكاء الاصطناعي في مكان واحد.</p>
-<button onclick="document.getElementById('chat').scrollIntoView()">ابدأ المحادثة</button>
-</section>
-<h2>أدواتك الذكية</h2>
-<div class="grid">
-<div class="card"><span>🤖</span><p>المساعد الذكي</p></div>
-<div class="card"><span>🌌</span><p>الخلفيات المتحركة</p></div>
-<div class="card"><span>🎨</span><p>تخصيص الشاشة</p></div>
-<div class="card"><span>🌤️</span><p>الطقس</p></div>
-<div class="card"><span>📝</span><p>الملاحظات</p></div>
-<div class="card"><span>🔊</span><p>الأوامر الصوتية</p></div>
-</div>
-<section class="tools" id="chat">
-<h2>💬 تحدث مع رفيق AI</h2>
-<input id="question" placeholder="اكتب رسالتك هنا...">
-<br><br>
-<button onclick="reply()">إرسال</button>
-<div id="answer">أنا واجهة مساعدك الذكي. سيتم ربط محرك الذكاء الاصطناعي في المرحلة القادمة.</div>
-</section>
-</main>
-<footer>رفيق AI © 2026</footer>
-<script>
-function reply(){
-let q=document.getElementById('question').value;
-if(!q.trim())return;
-document.getElementById('answer').textContent=
-"وصلت رسالتك: "+q+" | سيتم تفعيل الاتصال بالذكاء الاصطناعي لاحقاً.";
-}
-</script>
+  <canvas id="stars"></canvas>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div>رفيق AI <small>GPT 6 GOLD</small></div>
+      </div>
+      <div class="status"><i></i> الوضع الذكي نشط</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">ذكاء اصطناعي — إصدار ذهبي</div>
+        <h1>مستقبلك الذكي <span>في مكان واحد.</span></h1>
+        <p>مساعد عربي متطور للأحاديث، الملاحظات والأفكار اليومية — بتجربة أنيقة وسريعة من دون مفتاح API.</p>
+        <button class="primary" onclick="document.getElementById('chat').scrollIntoView({behavior:'smooth'})">ابدأ المحادثة</button>
+      </section>
+
+      <div class="section-title">
+        <h2>مركز الأدوات</h2>
+        <span>كل ما تحتاجه يوميًا</span>
+      </div>
+      <section class="tools-grid" aria-label="أدوات الذكاء الاصطناعي">
+        <button class="tool" data-action="chat"><b>✦</b><span>المساعد الذكي</span></button>
+        <button class="tool" data-action="notes"><b>✎</b><span>الملاحظات</span></button>
+        <button class="tool" data-action="weather"><b>◉</b><span>الطقس</span></button>
+        <button class="tool" data-action="voice"><b>⌁</b><span>الأوامر الصوتية</span></button>
+        <button class="tool" data-action="theme"><b>◐</b><span>خلفية الشاشة</span></button>
+        <button class="tool" data-action="focus"><b>◎</b><span>وضع التركيز</span></button>
+      </section>
+
+      <section class="chat" id="chat">
+        <div class="chat-main">
+          <div class="chat-head">
+            <h2>محادثة رفيق</h2>
+            <div class="gold-pill">نسخة تجريبية ذكية</div>
+          </div>
+          <div class="messages" id="messages">
+            <div class="message ai">أهلًا! أنا رفيق AI. اسألني عن فكرة، خطة، سؤال، أو أي شيء تريد تنظيمه.</div>
+          </div>
+          <div class="composer">
+            <button class="icon-btn" id="mic" title="إدخال صوتي">🎙</button>
+            <input id="question" placeholder="اكتب رسالتك هنا..." autocomplete="off">
+            <button class="send-btn" id="send" title="إرسال">➤</button>
+          </div>
+        </div>
+        <aside class="chat-info">
+          <h3>إمكانات النسخة</h3>
+          <p>• إجابات ذكية تجريبية</p>
+          <p>• اقتراحات وخطط مرتبة</p>
+          <p>• إدخال صوتي في المتصفحات الداعمة</p>
+          <p>• لا يتم إرسال رسائل إلى خدمة خارجية</p>
+        </aside>
+      </section>
+    </main>
+    <footer>رفيق AI © 2026 — GPT 6 Gold Experience</footer>
+  </div>
+
+  <script>
+    const messages = document.getElementById("messages");
+    const question = document.getElementById("question");
+
+    function addMessage(text, type) {
+      const item = document.createElement("div");
+      item.className = "message " + type;
+      item.textContent = text;
+      messages.appendChild(item);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function localReply(text) {
+      const q = text.trim();
+      const lower = q.toLowerCase(),
+            hour = new Date().getHours();
+      if (/مرحبا|السلام|هلا|صباح|مساء/.test(q)) {
+        return hour < 12 ? "صباح الخير! أنا جاهز لمساعدتك في أي مهمة أو فكرة." : "أهلًا بك! كيف يمكنني مساعدتك الآن؟";
+      }
+      if (/اسمك|من أنت/.test(lower)) return "أنا رفيق AI، مساعد ذكي تجريبي مصمم لطرح الأفكار وتنظيم الخطوات باللغة العربية.";
+      if (/خطة|خطوات|البدء|مشروع/.test(lower)) return "يمكننا تجهيزها في 3 خطوات: ١) حدد الهدف ونطاقه بوضوح. ٢) اكتب الموارد والوقت المتاح. ٣) قسّم النتيجة إلى مهام صغيرة بجدول زمني.";
+      if (/فكرة|اقتراح/.test(lower)) return "إليك اقتراحًا عمليًا: ابدأ بأبسط نسخة قابلة للتجربة، اجمع ملاحظات المستخدمين بسرعة، ثم حسّن النسخة حسب احتياجهم الحقيقي.";
+      if (/برمجة|كود|موقع|تطبيق/.test(lower)) return "سنفكك المهمة إلى واجهة المستخدم، المنطق، البيانات ثم الاختبار. أعطني التقنية التي تستخدمها والميزة المطلوبة لأقترح بنية واضحة.";
+      if (/شكر/.test(lower)) return "العفو! يسعدني مساعدتك دائمًا.";
+      if (/مساعدة|وش تسوي|ماذا تفعل/.test(lower)) return "أستطيع إنشاء أفكار، تنظيم خطط، شرح المفاهيم، وصياغة المهام. في هذه النسخة أستخدم ردودًا ذكية داخل الجهاز.";
+      return "فهمت طلبك: «" + q + "». لإعطائك نتيجة أدق، أرسل الهدف المطلوب والمهلة والموارد المتاحة، وسأقترح لك خطة عملية.";
+    }
+
+    function sendMessage() {
+      const text = question.value.trim();
+      if (!text) return;
+      addMessage(text, "user");
+      question.value = "";
+      setTimeout(() => addMessage(localReply(text), "ai"), 380);
+    }
+
+    document.getElementById("send").addEventListener("click", sendMessage);
+    question.addEventListener("keydown", event => { if (event.key === "Enter") sendMessage(); });
+
+    document.querySelectorAll(".tool").forEach(button => {
+      button.addEventListener("click", () => {
+        const action = button.dataset.action;
+        if (action === "chat") document.getElementById("chat").scrollIntoView({behavior:"smooth"});
+        if (action === "notes") {
+          const note = prompt("اكتب ملاحظة جديدة:");
+          if (note) addMessage("تم حفظ الملاحظة تجريبيًا: " + note, "ai");
+          document.getElementById("chat").scrollIntoView({behavior:"smooth"});
+        }
+        if (action === "weather") addMessage("خدمة الطقس تحتاج اتصالاً بمزود بيانات مباشر. يمكنك ربطها بواجهة طقس عامة لاحقًا.", "ai");
+        if (action === "voice") document.getElementById("mic").click();
+        if (action === "theme") document.body.classList.toggle("aurora");
+        if (action === "focus") document.querySelector(".hero").scrollIntoView({behavior:"smooth"});
+        if (action === "chat" || action === "voice" || action === "weather") document.getElementById("chat").scrollIntoView({behavior:"smooth"});
+      });
+    });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    document.getElementById("mic").addEventListener("click", () => {
+      if (!SpeechRecognition) {
+        addMessage("الإدخال الصوتي غير مدعوم في هذا المتصفح. يمكنك استخدام محادثة الكتابة.", "ai");
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = "ar-SA";
+      recognition.interimResults = false;
+      recognition.onresult = event => {
+        question.value = event.results[0][0].transcript;
+        sendMessage();
+      };
+      recognition.start();
+    });
+
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+    function resize() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      stars = Array.from({length: Math.min(100, Math.floor(innerWidth / 12))}, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.3 + .2,
+        v: Math.random() * .12 + .03,
+        a: Math.random() * .7 + .15
+      }));
+    }
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(star => {
+        star.y -= star.v;
+        if (star.y < -4) { star.y = canvas.height + 4; star.x = Math.random() * canvas.width; }
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(238, 212, 145, ${star.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+    addEventListener("resize", resize);
+    resize();
+    animate();
+  </script>
 </body>
 </html>
